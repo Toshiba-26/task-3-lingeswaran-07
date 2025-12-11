@@ -1,0 +1,36 @@
+#!/bin/bash
+
+# Define the log file
+file="auth.log"
+
+# Create a test log file under root directory with 777 permission
+sudo touch /$file
+sudo chmod 777 /$file
+
+# Add sample log entries (failed SSH attempts)
+echo "Jan 10 10:00:01 server sshd[1234]: Failed password for invalid user root from 192.168.1.10 port 54321 ssh2" >> /$file
+echo "Jan 10 10:01:43 server sshd[2222]: Failed password for user admin from 192.168.1.11 port 51234 ssh2" >> /$file
+echo "Jan 10 10:02:10 server sshd[3333]: Accepted password for user test from 192.168.1.12 port 49872 ssh2" >> /$file
+echo "Jan 10 10:03:22 server sshd[4444]: Failed password for root from 192.168.1.13 port 55678 ssh2" >> /$file
+
+# Search for "Failed password" and count exact matches
+count=$(grep -c "Failed password" /$file)
+
+echo "======================================"
+echo " Security Audit Report"
+echo "======================================"
+echo "Log File: /$file"
+echo "'Failed password' occurrences: $count"
+echo "======================================"
+
+
+1. Create the script
+
+     nano monitor_auth.sh
+
+2.Make it executable
+     chmod +x monitor_auth.sh
+
+3.Run the script
+     ./monitor_auth.sh
+
